@@ -2,6 +2,18 @@
 
 This repository contains the implementation and management tools for a custom printer service. It is designed to handle message processing from an MQTT broker, send it to an ESC/POS TCP or USB printer, and call a callback endpoint after printing.
 
+## TL;DR
+
+- **What it is:** a service that listens on an MQTT topic and prints each message on an ESC/POS receipt printer (network or USB), then reports the result to a callback URL.
+- **Install:**
+  ```bash
+  sudo apt update -y && sudo apt install git -y
+  cd ~ && git clone https://github.com/jpfranca-br/printer.git && cd printer && chmod +x *.sh && ./setup.sh
+  ```
+- **Configure:** `nano printer.config` to set the MQTT broker, the topic, and the printer address (`TCP_HOST`/`TCP_PORT`) or `USB_PORT`. Then run `sudo systemctl restart printer`. The bundled config works for a first test.
+- **Test:** `./test.sh` prints a test message.
+- **Manage:** `./manage.sh` opens a menu for logs, status, start, stop and enable.
+
 ## **Installation**
 
 ### **Step 1: Install System Requirements**
